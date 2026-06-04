@@ -1,26 +1,195 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --color-void: #050508;
+  --color-deep: #0a0a12;
+  --color-stone: #111118;
+  --color-ash: #1a1a24;
+  --color-gold: #c9922a;
+  --color-gold-light: #e8b84b;
+  --color-gold-glow: #f0c060;
+  --color-gold-dim: #7a5518;
+  --color-saffron: #d2521a;
+  --color-saffron-light: #f06030;
+  --color-kumkum: #8b1a1a;
+  --color-kumkum-light: #b02020;
+  --color-bhasma: #e8e4d8;
+  --color-bhasma-dim: #9a9480;
+  --color-bhasma-faint: #4a4840;
+  --glow-gold: rgba(201, 146, 42, 0.35);
+  --glow-saffron: rgba(210, 82, 26, 0.3);
+  --glow-blue: rgba(60, 80, 180, 0.25);
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-void: var(--color-void);
+  --color-deep: var(--color-deep);
+  --color-stone: var(--color-stone);
+  --color-ash: var(--color-ash);
+  --color-gold: var(--color-gold);
+  --color-gold-light: var(--color-gold-light);
+  --color-gold-glow: var(--color-gold-glow);
+  --color-gold-dim: var(--color-gold-dim);
+  --color-saffron: var(--color-saffron);
+  --color-saffron-light: var(--color-saffron-light);
+  --color-kumkum: var(--color-kumkum);
+  --color-kumkum-light: var(--color-kumkum-light);
+  --color-bhasma: var(--color-bhasma);
+  --color-bhasma-dim: var(--color-bhasma-dim);
+  --color-bhasma-faint: var(--color-bhasma-faint);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
+  margin: 0;
+  background:
+    radial-gradient(circle at top, rgba(201, 146, 42, 0.08), transparent 35%),
+    linear-gradient(180deg, #090910 0%, #050508 100%);
+  color: var(--color-bhasma);
+  font-family: "Cormorant Garamond", serif;
+  overflow-x: hidden;
+}
+
+::selection {
+  background: rgba(201, 146, 42, 0.35);
+  color: var(--color-gold-glow);
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-void);
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, var(--color-gold-dim), var(--color-gold));
+  border-radius: 999px;
+}
+
+.font-display {
+  font-family: Georgia, "Times New Roman", serif;
+  letter-spacing: 0.08em;
+}
+
+.font-body {
+  font-family: Georgia, "Times New Roman", serif;
+  letter-spacing: 0.02em;
+}
+
+.font-ui {
   font-family: Arial, Helvetica, sans-serif;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.font-sanskrit {
+  font-family: Georgia, serif;
+}
+
+.text-gradient-gold {
+  background: linear-gradient(135deg, #c9922a 0%, #f0c060 45%, #c9922a 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.text-glow-gold {
+  text-shadow: 0 0 24px var(--glow-gold), 0 0 60px rgba(201, 146, 42, 0.2);
+}
+
+.card-sacred {
+  background: linear-gradient(180deg, rgba(17, 17, 24, 0.96), rgba(10, 10, 18, 0.96));
+  border: 1px solid rgba(122, 85, 24, 0.8);
+  position: relative;
+  overflow: hidden;
+}
+
+.card-sacred::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(240, 192, 96, 0.85), transparent);
+}
+
+.noise-overlay::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.03;
+  background-image:
+    radial-gradient(circle at center, rgba(255, 255, 255, 0.08) 0.5px, transparent 0.5px);
+  background-size: 4px 4px;
+}
+
+.sacred-button {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid rgba(122, 85, 24, 0.8);
+  background: rgba(10, 10, 18, 0.4);
+  color: var(--color-gold-light);
+  box-shadow: 0 0 0 rgba(201, 146, 42, 0);
+  transition: transform 240ms ease, box-shadow 240ms ease, border-color 240ms ease,
+    color 240ms ease, background-color 240ms ease;
+}
+
+.sacred-button:hover {
+  transform: translateY(-1px);
+  border-color: var(--color-gold);
+  color: var(--color-gold-glow);
+  box-shadow: 0 0 36px rgba(201, 146, 42, 0.28);
+}
+
+.sacred-button::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    120deg,
+    transparent 0%,
+    rgba(240, 192, 96, 0.18) 50%,
+    transparent 100%
+  );
+  transform: translateX(-120%);
+  transition: transform 600ms ease;
+}
+
+.sacred-button:hover::after {
+  transform: translateX(120%);
+}
+
+@keyframes particle-drift {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(0, -120vh, 0);
+  }
+}
+
+.animate-particle-drift {
+  animation-name: particle-drift;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }
